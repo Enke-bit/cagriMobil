@@ -1,0 +1,40 @@
+{% extends "mobile/base.html" %}
+{% from "mobile/_icons.html" import icon %}
+
+{% block content %}
+<section class="card">
+  <header class="card-head"><h2>Bağlantı</h2></header>
+  <ul class="status-list" id="statusList">
+    <li><span>Çağrı veritabanı</span><b data-conn="cagri" class="state state-wait">denetleniyor…</b></li>
+    <li><span>Randevu veritabanı</span><b data-conn="randevu" class="state state-wait">denetleniyor…</b></li>
+  </ul>
+  <p class="card-hint" id="statusHint"></p>
+  <a class="btn btn-ghost" href="/baglanti">Masaüstünde bağlantıyı yönet</a>
+</section>
+
+<section class="card">
+  <header class="card-head"><h2>Uygulamayı yükle</h2></header>
+  <p class="card-hint">
+    Bu panel bir web uygulamasıdır; ana ekrana eklenince uygulama gibi açılır.
+  </p>
+  <button type="button" class="btn" id="installBtn" hidden>Ana ekrana ekle</button>
+  <ol class="steps" id="iosSteps">
+    <li><b>iPhone / iPad:</b> Safari'de açın → <b>Paylaş</b> → <b>Ana Ekrana Ekle</b>.</li>
+    <li><b>Android:</b> Chrome menüsü → <b>Uygulamayı yükle</b> (ya da <b>Ana ekrana ekle</b>).</li>
+  </ol>
+  <p class="card-hint" id="installHint"></p>
+</section>
+
+<section class="card">
+  <header class="card-head"><h2>Oturum ve sürüm</h2></header>
+  <dl class="facts">
+    <div><dt>Kullanıcı</dt><dd id="whoami">{{ user or "—" }}</dd></div>
+    <div><dt>Arayüz sürümü</dt><dd>{{ asset_version }}</dd></div>
+    <div><dt>Önbellek</dt><dd id="swState">denetleniyor…</dd></div>
+  </dl>
+  <button type="button" class="btn btn-ghost" id="updateBtn" hidden>Yeni sürümü yükle</button>
+  <a class="btn btn-danger" href="{{ url_for('mobile.logout') }}">
+    {{ icon("logout") }} Çıkış yap
+  </a>
+</section>
+{% endblock %}

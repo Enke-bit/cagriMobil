@@ -1,0 +1,43 @@
+{% extends "mobile/base.html" %}
+{% from "mobile/_icons.html" import icon %}
+
+{% block content %}
+<section class="kpi-grid" aria-label="Randevu özeti">
+  <article class="kpi">
+    <span class="kpi-label">Toplam</span>
+    <strong class="kpi-value" data-rv="total">—</strong>
+  </article>
+  <article class="kpi kpi-ok">
+    <span class="kpi-label">Geldi</span>
+    <strong class="kpi-value" data-rv="geldi">—</strong>
+  </article>
+  <article class="kpi kpi-alert">
+    <span class="kpi-label">Gelmedi</span>
+    <strong class="kpi-value" data-rv="gelmedi">—</strong>
+  </article>
+  <article class="kpi">
+    <span class="kpi-label">İptal</span>
+    <strong class="kpi-value" data-rv="iptal">—</strong>
+  </article>
+</section>
+
+<div class="state-block" id="rvEmpty" hidden>
+  {{ icon("calendar", "icon-lg") }}
+  <p class="state-title">Randevu verisi yok</p>
+  <p class="state-text" id="rvReason">—</p>
+  <a class="btn" href="/randevu-baglanti">Randevu veritabanına bağlan</a>
+</div>
+
+<section class="card" id="rvMonthly" hidden>
+  <header class="card-head">
+    <h2>Aylık dağılım</h2>
+    <span class="card-hint" id="rvMonthlyTotal"></span>
+  </header>
+  <div id="rvBars" role="img" aria-label="Aylık randevu dağılımı"></div>
+</section>
+
+<section class="card" id="rvDoctors" hidden>
+  <header class="card-head"><h2>Doktor dağılımı</h2></header>
+  <ul class="op-list op-list-full" id="rvDoctorList"></ul>
+</section>
+{% endblock %}

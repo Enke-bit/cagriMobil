@@ -1,0 +1,16 @@
+{% extends "mobile/base.html" %}
+{% from "mobile/_icons.html" import icon %}
+
+{% block content %}
+<div class="state-block state-offline">
+  {{ icon("wifi-off", "icon-xl") }}
+  <p class="state-title">Bağlantı yok</p>
+  <p class="state-text">
+    Bu ekran çevrimdışıyken gösterilir. Ağ geri geldiğinde panel kendiliğinden
+    açılır; hiçbir hasta veya randevu verisi cihazda saklanmaz.
+  </p>
+  <button type="button" class="btn" onclick="location.replace('{{ url_for("mobile.dashboard") }}')">
+    Tekrar dene
+  </button>
+</div>
+{% endblock %}

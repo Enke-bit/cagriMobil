@@ -1,0 +1,50 @@
+{
+  "id": "{{ url_prefix }}/",
+  "name": "MedicalPoint Çağrı Analizi",
+  "short_name": "MP Çağrı",
+  "description": "Çağrı merkezi ve randevu analizi için mobil panel",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "{{ url_prefix }}/dashboard?source=pwa",
+  "scope": "{{ url_prefix }}/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {
+      "src": "{{ url_for('mobile.static', filename='mobile/icons/icon-192.png') }}",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "{{ url_for('mobile.static', filename='mobile/icons/icon-512.png') }}",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "{{ url_for('mobile.static', filename='mobile/icons/maskable-512.png') }}",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Canlı Veriler",
+      "short_name": "Canlı",
+      "url": "{{ url_prefix }}/canli",
+      "icons": [{"src": "{{ url_for('mobile.static', filename='mobile/icons/icon-192.png') }}", "sizes": "192x192"}]
+    },
+    {
+      "name": "Operatörler",
+      "short_name": "Operatör",
+      "url": "{{ url_prefix }}/operatorler",
+      "icons": [{"src": "{{ url_for('mobile.static', filename='mobile/icons/icon-192.png') }}", "sizes": "192x192"}]
+    }
+  ]
+}

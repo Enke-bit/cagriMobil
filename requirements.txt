@@ -1,0 +1,7 @@
+# MedicalPoint Çağrı — mobil PWA katmanı
+# Yalnızca çalışma zamanı bağımlılığı Flask'tır. Ana uygulamaya bağlandığında
+# SQLAlchemy/PyMySQL/pyodbc gibi bağımlılıklar ana projeden gelir.
+Flask>=3.0,<4
+
+# Geliştirme / doğrulama
+pytest>=8

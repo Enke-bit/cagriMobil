@@ -1,0 +1,37 @@
+{% extends "mobile/base.html" %}
+{% from "mobile/_icons.html" import icon %}
+
+{% block content %}
+<section class="card" id="reportCard">
+  <header class="card-head">
+    <h2>Son rapor</h2>
+    <button type="button" class="icon-btn" id="refreshReport" aria-label="Yenile">
+      {{ icon("refresh") }}
+    </button>
+  </header>
+  <p class="card-hint" id="reportLabel">Yükleniyor…</p>
+
+  <dl class="facts" id="reportFacts" hidden>
+    <div><dt>Grafik</dt><dd data-fact="charts">—</dd></div>
+    <div><dt>Tablo</dt><dd data-fact="tables">—</dd></div>
+    <div><dt>Toplam çağrı</dt><dd data-fact="total">—</dd></div>
+    <div><dt>Cevapsız</dt><dd data-fact="missed">—</dd></div>
+  </dl>
+
+  <ul class="tag-list" id="reportCharts"></ul>
+</section>
+
+<div class="state-block" id="liveEmpty" hidden>
+  {{ icon("live", "icon-lg") }}
+  <p class="state-title">Rapor yok</p>
+  <p class="state-text" id="liveReason">—</p>
+</div>
+
+<section class="card">
+  <header class="card-head"><h2>Dışa aktar</h2></header>
+  <p class="card-hint">Son raporun Excel dosyasını indirir. Rapor yoksa sunucu 404 döner.</p>
+  <a class="btn btn-ghost" href="/api/live/db/report/excel" download>
+    {{ icon("download") }} Excel indir
+  </a>
+</section>
+{% endblock %}

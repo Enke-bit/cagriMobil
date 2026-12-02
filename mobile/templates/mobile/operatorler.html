@@ -1,0 +1,33 @@
+{% extends "mobile/base.html" %}
+{% from "mobile/_icons.html" import icon %}
+
+{% block content %}
+<section class="kpi-grid kpi-grid-3" aria-label="Operatör özeti">
+  <article class="kpi">
+    <span class="kpi-label">Operatör</span>
+    <strong class="kpi-value" data-ops="count">—</strong>
+  </article>
+  <article class="kpi kpi-ok">
+    <span class="kpi-label">Cevaplanan</span>
+    <strong class="kpi-value" data-ops="answered">—</strong>
+  </article>
+  <article class="kpi kpi-alert">
+    <span class="kpi-label">Cevapsız</span>
+    <strong class="kpi-value" data-ops="missed">—</strong>
+  </article>
+</section>
+
+<div class="state-block" id="opsEmpty" hidden>
+  {{ icon("people", "icon-lg") }}
+  <p class="state-title">Veri bekleniyor</p>
+  <p class="state-text" id="opsReason">—</p>
+</div>
+
+<section class="card" id="opsCard" hidden>
+  <header class="card-head">
+    <h2>Çağrı dağılımı</h2>
+    <span class="card-hint" id="opsRange"></span>
+  </header>
+  <ul class="op-list op-list-full" id="opsList"></ul>
+</section>
+{% endblock %}

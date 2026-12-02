@@ -1,0 +1,73 @@
+{% from "mobile/_icons.html" import icon %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="MedicalPoint çağrı ve randevu analizi — mobil panel">
+  <title>{{ title }} · MedicalPoint Çağrı</title>
+
+  <link rel="manifest" href="{{ url_for('mobile.manifest') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('mobile.static', filename='mobile/icons/apple-touch-icon-180.png') }}">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MP Çağrı">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="{{ url_for('mobile.static', filename='mobile/icons/favicon-32.png') }}" sizes="32x32">
+
+  <link rel="stylesheet"
+        href="{{ url_for('mobile.static', filename='mobile/css/mobile.css') }}?v={{ asset_version }}">
+</head>
+<body data-page="{{ active }}"
+      data-prefix="{{ url_prefix if url_prefix is defined else '/m' }}"
+      data-asset="{{ asset_version }}">
+  {% if preview %}
+  <div class="banner banner-warn" role="status">
+    Önizleme modu — ana uygulamaya bağlı değil, sayı üretilmez.
+  </div>
+  {% endif %}
+
+  <div class="banner banner-offline" id="offlineBanner" hidden role="status">
+    {{ icon("wifi-off") }}<span>Çevrimdışısınız — gösterilen veri yok.</span>
+  </div>
+
+  <header class="appbar">
+    <div class="appbar-text">
+      <h1>{{ title }}</h1>
+      <p>{{ subtitle }}</p>
+    </div>
+    <div class="appbar-actions">
+      {% if active in ("dashboard", "operatorler") %}
+      <button type="button" class="chip" id="periodChip"
+              data-period="current" aria-label="Dönem seç: bu ay veya geçen ay">
+        Bu ay
+      </button>
+      {% endif %}
+      <span class="status-dot" id="statusDot" data-state="unknown"
+            title="Bağlantı durumu" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <main class="content" id="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <nav class="tabbar" aria-label="Ana gezinme">
+    {% for item in nav_items %}
+    <a class="tab {% if active == item.key %}is-active{% endif %}"
+       href="{{ url_for(item.path) }}"
+       {% if active == item.key %}aria-current="page"{% endif %}>
+      {{ icon(item.icon) }}
+      <span>{{ item.label }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('mobile.static', filename='mobile/js/mobile.js') }}?v={{ asset_version }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

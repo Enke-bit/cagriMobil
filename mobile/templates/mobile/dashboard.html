@@ -1,0 +1,65 @@
+{% extends "mobile/base.html" %}
+{% from "mobile/_icons.html" import icon %}
+
+{% block content %}
+<section class="kpi-grid" id="kpiGrid" aria-label="Özet göstergeler">
+  <article class="kpi">
+    <span class="kpi-label">Toplam</span>
+    <strong class="kpi-value" data-kpi="total">—</strong>
+  </article>
+  <article class="kpi kpi-ok">
+    <span class="kpi-label">Cevaplanan</span>
+    <strong class="kpi-value" data-kpi="answered">—</strong>
+  </article>
+  <article class="kpi kpi-alert">
+    <span class="kpi-label">Cevapsız</span>
+    <strong class="kpi-value" data-kpi="missed">—</strong>
+  </article>
+  <article class="kpi">
+    <span class="kpi-label">Ort. süre</span>
+    <strong class="kpi-value" data-kpi="avg">—</strong>
+  </article>
+</section>
+
+<div class="state-block" id="emptyState" hidden>
+  {{ icon("phone-plus", "icon-lg") }}
+  <p class="state-title">Veri bekleniyor</p>
+  <p class="state-text" id="emptyReason">—</p>
+  <a class="btn" href="{{ url_for('mobile.ayarlar') }}">Bağlantıyı denetle</a>
+</div>
+
+<section class="card" id="hourlyCard" hidden>
+  <header class="card-head">
+    <h2>Saatlik yoğunluk</h2>
+    <span class="card-hint" id="hourlyTotal"></span>
+  </header>
+  <div id="hourlyBars" role="img" aria-label="Saat bazlı çağrı sayıları"></div>
+</section>
+
+<section class="card" id="statusCard" hidden>
+  <header class="card-head">
+    <h2>Durum dağılımı</h2>
+  </header>
+  <div class="split" id="statusSplit" role="img" aria-label="Cevaplanan ve cevapsız oranı"></div>
+  <ul class="legend">
+    <li><i class="dot dot-ok"></i>Cevaplanan <b data-legend="answered">—</b></li>
+    <li><i class="dot dot-alert"></i>Cevapsız <b data-legend="missed">—</b></li>
+  </ul>
+</section>
+
+<section class="card" id="heatmapCard" hidden>
+  <header class="card-head">
+    <h2>Gün × saat</h2>
+    <span class="card-hint" id="heatmapTotal"></span>
+  </header>
+  <div class="heatmap" id="heatmap" role="img" aria-label="Gün ve saat bazlı yoğunluk"></div>
+</section>
+
+<section class="card" id="opsMiniCard" hidden>
+  <header class="card-head">
+    <h2>Operatörler</h2>
+    <a class="card-link" href="{{ url_for('mobile.operatorler') }}">Tümü</a>
+  </header>
+  <ul class="op-list" id="opsMini"></ul>
+</section>
+{% endblock %}
